@@ -23,17 +23,17 @@ services:
     depends_on:
       - web
 
-  # scheduler:
-  #   build:
-  #     context: .
-  #     dockerfile: Dockerfile
-  #   image: my-laravel-app
-  #   volumes:
-  #     - .:/var/www/html
-  #   working_dir: /var/www/html
-  #   command: ["sh", "-c", "while [ true ]; do php artisan schedule:run --verbose --no-interaction; sleep 60; done"]
-  #   depends_on:
-  #     - db
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: my-laravel-app
+    volumes:
+      - .:/var/www/html
+    working_dir: /var/www/html
+    command: ["sh", "-c", "while [ true ]; do php artisan schedule:run --verbose --no-interaction; sleep 60; done"]
+    depends_on:
+      - db
 
   queue:
     build:
@@ -49,16 +49,15 @@ services:
       - web
 
   db:
-    image: mysql:8.0
+    image: postgres:15
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: laravel
-      MYSQL_USER: laravel
-      MYSQL_PASSWORD: secret
+      POSTGRES_DB: laravel
+      POSTGRES_USER: laravel
+      POSTGRES_PASSWORD: secret
     ports:
-      - "3307:3306"
+      - "5433:5432"
     volumes:
-      - dbdata:/var/lib/mysql
+      - dbdata:/var/lib/postgresql/data
 
 volumes:
   dbdata:
